@@ -18,10 +18,7 @@ export function createRouter(store) {
     const url = new URL(req.originalUrl, 'http://localhost');
     const filters = parseFilters(url.searchParams);
     const data = store.listTasks(filters);
-    res.status(200).json({
-      data,
-      meta: { total: data.length, filters },
-    });
+    res.status(200).json({ data, meta: { total: data.length, filters } });
   });
 
   router.get('/tasks/:id', (req, res) => {
@@ -36,8 +33,27 @@ export function createRouter(store) {
     res.status(200).json({ data: task });
   });
 
-  // 405 для известных путей — после GET, до 404 в app.js.
-  const allow = 'GET, HEAD, OPTIONS';
+  // POST с валидацией — без express.json() (читаем тело вручную, если не распарсилось)
+  router.post('/tasks', (req, res) => {
+    const body = req.body ?? {};
+    const rawTitle = body.title;
+
+    if (typeof rawTitle !== 'string' || rawTitle.trim().length === 0) {
+      return res.status(400).json({
+        error: {
+          code: 'VALIDATION_ERROR',
+          message: 'Некорректные данные задачи.',
+          details: { title: 'Название обязательно и не должно быть пустым.' },
+        },
+      });
+    }
+
+    return res.status(501).json({
+      error: { code: 'NOT_IMPLEMENTED', message: 'Запись — в ПР10.' },
+    });
+  });
+
+  const allow = 'GET, HEAD, OPTIONS, POST';
   const deny = (req, res, next) => {
     res.set('Allow', allow);
     next(new ApiError(405, 'METHOD_NOT_ALLOWED', 'Метод не поддерживается.'));

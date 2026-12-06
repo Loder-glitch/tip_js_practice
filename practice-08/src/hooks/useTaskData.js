@@ -29,6 +29,8 @@ export function useTaskData({ api, filters }) {
     setStatus('loading');
     setError(null);
 
+    console.log('isLoading:', true, 'tasks:', snapshot.tasks.length);
+
     api.loadInitialData(
       {
         q: filters.q,
@@ -42,11 +44,13 @@ export function useTaskData({ api, filters }) {
         if (!active) return;
         setSnapshot(data);
         setStatus('ready');
+        console.log('isLoading:', false, 'tasks:', data.tasks.length);
       })
       .catch(err => {
         if (!active || controller.signal.aborted) return;
         setError(err);
         setStatus('error');
+        console.log('isLoading:', false, 'error:', err.message);
       });
 
     return () => {
