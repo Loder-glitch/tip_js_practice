@@ -1,0 +1,21 @@
+{
+  "name": "tip-practice-12",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test checks/*.test.js",
+    "check:queries": "node --test checks/queries.test.js",
+    "check:api": "node --test checks/api.test.js",
+    "check:db": "node --test checks/db.test.js"
+  },
+  "dependencies": {
+    "express": "5.1.0",
+    "pg": "^8.13.1"
+  }
+}
