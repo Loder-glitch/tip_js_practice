@@ -77,3 +77,11 @@ test('UPDATE отклоняет пустой и неизвестный набо�
   assert.throws(() => buildUpdateTaskQuery(1, {}), /Нужно хотя бы одно поле изменения/);
   assert.throws(() => buildUpdateTaskQuery(1, { unknown: 'x' }), /Неизвестное поле изменения/);
 });
+
+test('UPDATE одного completed:false не теряет поле и не добавляет лишних', () => {
+  const { text, values } = buildUpdateTaskQuery(4, { completed: false });
+  assert.match(text, /SET completed = \$1/);
+  assert.match(text, /WHERE id = \$2/);
+  assert.match(text, /RETURNING/);
+  assert.deepEqual(values, [false, 4]);
+});

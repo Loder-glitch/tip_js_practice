@@ -12,7 +12,6 @@ export function escapeLikePattern(value) {
 }
 
 export function buildListTasksQuery(filters) {
-  console.log('Файл:', import.meta.url);
   const conditions = [];
   const values = [];
   const add = (fragment, value) => {
@@ -30,8 +29,6 @@ export function buildListTasksQuery(filters) {
   }
   if (filters.q) {
     add('title ILIKE', `%${escapeLikePattern(filters.q)}%`);
-  }
-  if (filters.q) {
     conditions[conditions.length - 1] += " ESCAPE '\\'";
   }
   const where = conditions.length ? `\nWHERE ${conditions.join('\n  AND ')}` : '';
